@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="SPI — Your fabulous pink dashboard with Firebase Authentication" />
+  <title>✨ SPI — Fabulous You ✨</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Nunito:wght@400;600;700;800;900&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- Background Orbs -->
+  <div class="orb orb--1"></div>
+  <div class="orb orb--2"></div>
+  <div class="orb orb--3"></div>
+
+  <!-- Sparkle Particles -->
+  <div class="sparkle"></div>
+  <div class="sparkle"></div>
+  <div class="sparkle"></div>
+  <div class="sparkle"></div>
+  <div class="sparkle"></div>
+  <div class="sparkle"></div>
+
+  <!-- Loading Spinner -->
+  <div class="spinner-overlay" id="loading">
+    <div class="spinner"></div>
+  </div>
+
+  <!-- ═══ SIGN-IN CARD ═══ -->
+  <div class="card hidden" id="signin-card">
+    <div class="card__logo">✨</div>
+    <h1>Hey Gorgeous!</h1>
+    <p class="subtitle">Sign in to your fabulous world 💖</p>
+
+    <form id="signin-form" autocomplete="on">
+      <div class="form-group">
+        <label for="signin-email">Email</label>
+        <input type="email" id="signin-email" placeholder="queen@example.com" required autocomplete="email" />
+      </div>
+      <div class="form-group">
+        <label for="signin-password">Password</label>
+        <input type="password" id="signin-password" placeholder="••••••••" required autocomplete="current-password" />
+      </div>
+      <button type="submit" class="btn btn--primary" id="signin-btn">💅 Sign In</button>
+    </form>
+
+    <div class="divider">or</div>
+    <button class="btn btn--google" id="google-signin-btn">
+      <svg viewBox="0 0 48 48">
+        <path fill="#EA4335"
+          d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z" />
+        <path fill="#4285F4"
+          d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z" />
+        <path fill="#FBBC05" d="M10.53 28.59a14.5 14.5 0 0 1 0-9.18l-7.98-6.19a24.09 24.09 0 0 0 0 21.56l7.98-6.19z" />
+        <path fill="#34A853"
+          d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z" />
+      </svg>
+      Continue with Google
+    </button>
+
+    <div class="toggle">
+      Don't have an account? <a id="show-signup">Sign Up 💕</a>
+    </div>
+    <div class="message" id="signin-message"></div>
+  </div>
+
+  <!-- ═══ SIGN-UP CARD ═══ -->
+  <div class="card hidden" id="signup-card">
+    <div class="card__logo">🌸</div>
+    <h1>Join the Club!</h1>
+    <p class="subtitle">Create your fabulous account 🎀</p>
+
+    <form id="signup-form" autocomplete="on">
+      <div class="form-group">
+        <label for="signup-name">Full Name</label>
+        <input type="text" id="signup-name" placeholder="Barbie Dreamhouse" required autocomplete="name" />
+      </div>
+      <div class="form-group">
+        <label for="signup-email">Email</label>
+        <input type="email" id="signup-email" placeholder="queen@example.com" required autocomplete="email" />
+      </div>
+      <div class="form-group">
+        <label for="signup-password">Password</label>
+        <input type="password" id="signup-password" placeholder="Min 6 characters" required minlength="6"
+          autocomplete="new-password" />
+      </div>
+      <button type="submit" class="btn btn--primary" id="signup-btn">🎀 Create Account</button>
+    </form>
+
+    <div class="divider">or</div>
+    <button class="btn btn--google" id="google-signup-btn">
+      <svg viewBox="0 0 48 48">
+        <path fill="#EA4335"
+          d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z" />
+        <path fill="#4285F4"
+          d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z" />
+        <path fill="#FBBC05" d="M10.53 28.59a14.5 14.5 0 0 1 0-9.18l-7.98-6.19a24.09 24.09 0 0 0 0 21.56l7.98-6.19z" />
+        <path fill="#34A853"
+          d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z" />
+      </svg>
+      Continue with Google
+    </button>
+
+    <div class="toggle">
+      Already have an account? <a id="show-signin">Sign In 💖</a>
+    </div>
+    <div class="message" id="signup-message"></div>
+  </div>
+
+  <!-- ═══ DASHBOARD (Post-Login Content) ═══ -->
+  <div class="dashboard hidden" id="dashboard">
+
+    <!-- Dashboard Header -->
+    <div class="dash-header">
+      <div class="dash-header__left">
+        <div class="dash-header__avatar" id="dash-avatar">?</div>
+        <div class="dash-header__info">
+          <h2 id="dash-name">Queen</h2>
+          <p id="dash-email">queen@example.com</p>
+        </div>
+      </div>
+      <div class="dash-header__right">
+        <button class="btn--small" id="logout-btn">✌️ Sign Out</button>
+      </div>
+    </div>
+
+    <!-- Affirmation Banner -->
+    <div class="affirmation-banner" id="affirmation-banner">
+      <div class="affirmation-banner__icon">💖</div>
+      <div class="affirmation-banner__text" id="affirmation-text">You are absolutely amazing and capable of anything!
+      </div>
+      <div class="affirmation-banner__sub">~ Daily Affirmation ✨</div>
+    </div>
+
+    <!-- Stats Row -->
+    <div class="stats-row" style="margin-top: 20px;">
+      <div class="stat-card">
+        <div class="stat-card__icon">🌟</div>
+        <div class="stat-card__value" id="stat-streak">1</div>
+        <div class="stat-card__label">Day Streak</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-card__icon">✅</div>
+        <div class="stat-card__value" id="stat-tasks">0</div>
+        <div class="stat-card__label">Tasks Done</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-card__icon">💝</div>
+        <div class="stat-card__value" id="stat-mood">—</div>
+        <div class="stat-card__label">Today's Mood</div>
+      </div>
+    </div>
+
+    <!-- Content Grid -->
+    <div class="content-grid">
+
+      <!-- To-Do List -->
+      <div class="content-card">
+        <div class="content-card__header">
+          <span class="content-card__emoji">📝</span>
+          <span class="content-card__title">My To-Do List</span>
+        </div>
+        <div class="todo-input-row">
+          <input type="text" id="todo-input" placeholder="Add something fabulous..." />
+          <button id="todo-add-btn">+</button>
+        </div>
+        <ul class="todo-list" id="todo-list">
+          <li class="todo-item">
+            <input type="checkbox" id="todo-default-1" />
+            <span>Drink water & stay hydrated 💧</span>
+            <button class="todo-delete" aria-label="Delete">✕</button>
+          </li>
+          <li class="todo-item">
+            <input type="checkbox" id="todo-default-2" />
+            <span>Take a 10 min walk 🌸</span>
+            <button class="todo-delete" aria-label="Delete">✕</button>
+          </li>
+          <li class="todo-item">
+            <input type="checkbox" id="todo-default-3" />
+            <span>Tell someone you love them 💌</span>
+            <button class="todo-delete" aria-label="Delete">✕</button>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Mood Tracker -->
+      <div class="content-card">
+        <div class="content-card__header">
+          <span class="content-card__emoji">🌈</span>
+          <span class="content-card__title">How Are You Feeling?</span>
+        </div>
+        <p style="font-size:.85rem; color:var(--text-medium); font-weight:600; margin-bottom: 12px;">
+          Pick your vibe for today:
+        </p>
+        <div class="mood-grid" id="mood-grid">
+          <button class="mood-btn" data-mood="🤩" title="Amazing">🤩</button>
+          <button class="mood-btn" data-mood="😊" title="Happy">😊</button>
+          <button class="mood-btn" data-mood="😌" title="Calm">😌</button>
+          <button class="mood-btn" data-mood="🥰" title="Loved">🥰</button>
+          <button class="mood-btn" data-mood="😴" title="Sleepy">😴</button>
+          <button class="mood-btn" data-mood="😤" title="Frustrated">😤</button>
+          <button class="mood-btn" data-mood="😢" title="Sad">😢</button>
+          <button class="mood-btn" data-mood="🤪" title="Silly">🤪</button>
+        </div>
+      </div>
+
+      <!-- Quick Actions -->
+      <div class="content-card">
+        <div class="content-card__header">
+          <span class="content-card__emoji">⚡</span>
+          <span class="content-card__title">Quick Actions</span>
+        </div>
+        <div class="quick-actions">
+          <button class="quick-action-btn" id="action-journal">
+            <span class="quick-action-btn__icon">📖</span>
+            <span>Write in Journal</span>
+          </button>
+          <button class="quick-action-btn" id="action-selfcare">
+            <span class="quick-action-btn__icon">🧖‍♀️</span>
+            <span>Self-Care Reminder</span>
+          </button>
+          <button class="quick-action-btn" id="action-playlist">
+            <span class="quick-action-btn__icon">🎵</span>
+            <span>Vibe Playlist</span>
+          </button>
+          <button class="quick-action-btn" id="action-goals">
+            <span class="quick-action-btn__icon">🎯</span>
+            <span>Set a New Goal</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Activity Feed -->
+      <div class="content-card">
+        <div class="content-card__header">
+          <span class="content-card__emoji">💫</span>
+          <span class="content-card__title">Recent Activity</span>
+        </div>
+        <div id="activity-feed">
+          <div class="activity-item">
+            <div class="activity-item__dot activity-item__dot--pink"></div>
+            <span class="activity-item__text">Joined the Fabulous Club!</span>
+            <span class="activity-item__time">Just now</span>
+          </div>
+          <div class="activity-item">
+            <div class="activity-item__dot activity-item__dot--lilac"></div>
+            <span class="activity-item__text">Dashboard is ready 🎉</span>
+            <span class="activity-item__time">Just now</span>
+          </div>
+          <div class="activity-item">
+            <div class="activity-item__dot activity-item__dot--mint"></div>
+            <span class="activity-item__text">Theme set to Barbie Mode 💅</span>
+            <span class="activity-item__time">Just now</span>
+          </div>
+          <div class="activity-item">
+            <div class="activity-item__dot activity-item__dot--peach"></div>
+            <span class="activity-item__text">Time to slay the day ✨</span>
+            <span class="activity-item__time">Just now</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+
+  <script type="module" src="script.js"></script>
+</body>
+
+</html>
